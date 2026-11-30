@@ -4,8 +4,9 @@ version: 2
 # - Airflow core (apache-airflow / -core / -task-sdk and the apache/airflow base image) is
 #   intentionally ignored. Airflow upgrades must move pyproject.toml, uv.lock, the Dockerfile
 #   FROM tags, ARG AIRFLOW_VERSION and the Terraform default together, so they are done by hand.
-# - Security updates do not use version-update groups; each ecosystem has its own
-#   `applies-to: security-updates` group so advisories arrive as one PR instead of one per package.
+# - Security updates do not use version-update groups; ecosystems that get security updates
+#   have their own `applies-to: security-updates` group so advisories arrive as one PR
+#   instead of one per package.
 # - Groups are matched in order: a dependency lands in the first group it matches.
 #   Major runtime bumps intentionally fall through as individual PRs so they can be reviewed alone.
 
@@ -18,16 +19,20 @@ updates:
       default-days: 7
       semver-major-days: 30
       semver-minor-days: 7
-    open-pull-requests-limit: 5
     ignore:
       - dependency-name: "apache-airflow"
       - dependency-name: "apache-airflow-core"
       - dependency-name: "apache-airflow-task-sdk"
     groups:
+      # Only minor/patch security fixes are batched; a fix that needs a major bump
+      # (e.g. urllib3 1.x -> 2.x) arrives as its own PR so it can be reviewed alone.
       uv-security:
         applies-to: security-updates
         patterns:
           - "*"
+        update-types:
+          - minor
+          - patch
       airflow-providers:
         patterns:
           - "apache-airflow-providers-*"
@@ -66,11 +71,8 @@ updates:
       - dependency-name: "ghcr.io/osgeo/gdal"
         update-types:
           - "version-update:semver-major"
+    # No security group: Dependabot security updates don't support Docker.
     groups:
-      docker-security:
-        applies-to: security-updates
-        patterns:
-          - "*"
       docker:
         patterns:
           - "*"

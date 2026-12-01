@@ -2,11 +2,14 @@ import logging
 import re
 
 import pendulum
+import requests
 from airflow.providers.standard.operators.empty import EmptyOperator
 from airflow.sdk import DAG, Variable, task
 from airflow.sdk.definitions.param import Param
 from airflow.utils.trigger_rule import TriggerRule
+from requests.adapters import HTTPAdapter
 from slack_notifications import slack_fail_alert
+from urllib3.util import Retry
 from veda_data_pipeline.groups.discover_group import (
     discover_from_s3_task,
     get_files_task,
@@ -46,7 +49,8 @@ DAG manually or through an API
     ],
     "discovered": 33,
     "payload": "s3://data-pipeline-ghgc-dev-mwaa-597746869805/events/test_layer_name2/s3_discover_output_f88257e8-ee50-4a14-ace4-5612ae6ebf38.jsonn",
-    "invalidate_cloudfront": true
+    "invalidate_cloudfront": true,
+    "refresh_catalog": true
 
 }
 ```
@@ -80,6 +84,13 @@ been ingested**. Omit the key entirely to skip it.
 - **Backfilling across several DAG runs:** omit `table_config` from the intermediate
   runs and set it only on the last, otherwise the index exists while later chunks are
   still loading -- which is exactly what the post-ingest ordering avoids.
+
+#### Catalog refresh
+After `configure_table`, the DAG calls the Features API's `/refresh` so the API rebuilds
+its saved collection catalog and the new table appears. The step runs only when the
+Airflow Variable `FEATURES_API_URL` holds the API's base URL, and a run can opt out with
+`"refresh_catalog": false`. A failed refresh is retried, then logged; it never fails the
+run, because the data is already loaded.
 
 - [Supports linking to external content](https://github.com/NASA-IMPACT/veda-data-pipelines)
 """
@@ -115,6 +126,7 @@ template_dag_run_conf = {
         ),
     ),
     "invalidate_cloudfront": Param(True, type="boolean"),
+    "refresh_catalog": Param(True, type="boolean"),
 }
 dag_args = {
     "start_date": pendulum.today("UTC").add(days=-1),
@@ -191,6 +203,33 @@ def configure_table(dag_run=None):
 
 
 @task
+def refresh_features_catalog(dag_run=None):
+    """Ask the Features API to rebuild its saved collection catalog.
+
+    Never raises: the data is already loaded, so a failed refresh must not fail the run.
+    """
+    features_api_url = Variable.get("FEATURES_API_URL", default=None)
+    if not features_api_url or not dag_run.conf.get("refresh_catalog", True):
+        logging.info("Skipping features catalog refresh")
+        return
+
+    session = requests.Session()
+    retries = Retry(total=3, backoff_factor=2, status_forcelist=[500, 502, 503, 504])
+    session.mount(features_api_url, HTTPAdapter(max_retries=retries))
+    try:
+        # /refresh is behind CloudFront; the run id keeps the response from being cached
+        response = session.get(
+            f"{features_api_url.rstrip('/')}/refresh",
+            params={"run_id": dag_run.run_id},
+            timeout=60,
+        )
+        response.raise_for_status()
+        logging.info(f"Features catalog refreshed: {response.text}")
+    except requests.RequestException as e:
+        logging.error(f"Features catalog refresh failed: {e}")
+
+
+@task
 def invalidate_cloudfront(dag_run=None):
 
     if not dag_run.conf.get("invalidate_cloudfront"):
@@ -238,6 +277,7 @@ def get_ingest_vector_dag(id: str, event: dict):
         (
             ingest_vector_task.expand(payload=get_files)
             >> configure_table()
+            >> refresh_features_catalog()
             >> invalidate_cloudfront()
             >> end
         )

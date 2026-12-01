@@ -3,7 +3,10 @@ from airflow.providers.standard.operators.empty import EmptyOperator
 from airflow.sdk import DAG, Variable, task
 from airflow.sdk.definitions.param import Param
 from slack_notifications import slack_fail_alert
-from veda_data_pipeline.veda_vector_pipeline import invalidate_cloudfront
+from veda_data_pipeline.veda_vector_pipeline import (
+    invalidate_cloudfront,
+    refresh_features_catalog,
+)
 
 dag_run_conf = {
     "collection": Param(type="string", description="TiPg table name to delete"),
@@ -15,6 +18,11 @@ dag_run_conf = {
     "invalidate_cloudfront": Param(
         type="boolean",
         description="Refresh cache after changes",
+        default=True,
+    ),
+    "refresh_catalog": Param(
+        type="boolean",
+        description="Refresh the Features API catalog after changes",
         default=True,
     ),
 }
@@ -42,6 +50,8 @@ Delete logic should only be used for complete erasure.
 - `schema` (string, optional): TiPg table schema for collection table
 - `invalidate_cloudfront` (boolean, optional): Refresh cache after changes,
     default: True
+- `refresh_catalog` (boolean, optional): Refresh the Features API catalog after
+    changes, default: True
 """
 
 
@@ -105,4 +115,10 @@ with DAG(
     start = EmptyOperator(task_id="start", dag=dag)
     end = EmptyOperator(task_id="end", dag=dag)
 
-    start >> delete_from_featuresdb() >> invalidate_cloudfront() >> end
+    (
+        start
+        >> delete_from_featuresdb()
+        >> refresh_features_catalog()
+        >> invalidate_cloudfront()
+        >> end
+    )

@@ -18,7 +18,9 @@ def run_refresh(**conf):
 
 @pytest.fixture
 def features_api_url(monkeypatch):
-    monkeypatch.setenv("AIRFLOW_VAR_FEATURES_API_URL", "https://features.test/api/features")
+    monkeypatch.setenv(
+        "AIRFLOW_VAR_FEATURES_API_URL", "https://features.test/api/features"
+    )
 
 
 def test_refresh_runs_after_table_is_configured():
@@ -33,7 +35,12 @@ def test_refresh_is_called_with_the_run_id(features_api_url, requests_mock):
     assert refresh.last_request.qs == {"run_id": ["manual__1"]}
 
 
-def test_refresh_is_skipped_when_variable_is_unset(requests_mock):
+@pytest.mark.parametrize("env", [{}, {"AIRFLOW_VAR_FEATURES_API_URL": ""}])
+def test_refresh_is_skipped_when_variable_is_unset_or_empty(
+    env, monkeypatch, requests_mock
+):
+    for name, value in env.items():
+        monkeypatch.setenv(name, value)
     run_refresh()
     assert not requests_mock.called
 

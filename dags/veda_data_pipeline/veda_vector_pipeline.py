@@ -219,12 +219,7 @@ def refresh_features_catalog(**context):
     retries = Retry(total=3, backoff_factor=2, status_forcelist=[500, 502, 503, 504])
     session.mount(features_api_url, HTTPAdapter(max_retries=retries))
     try:
-        # /refresh is behind CloudFront; the run id keeps the response from being cached
-        response = session.get(
-            f"{features_api_url.rstrip('/')}/refresh",
-            params={"run_id": dag_run.run_id},
-            timeout=60,
-        )
+        response = session.get(f"{features_api_url.rstrip('/')}/refresh", timeout=60)
         response.raise_for_status()
         logging.info("Features catalog refreshed")
     except requests.RequestException as e:

@@ -13,9 +13,7 @@ REFRESH_URL = "https://features.test/api/features/refresh"
 
 
 def run_refresh(**conf):
-    refresh_features_catalog.function(
-        dag_run=SimpleNamespace(conf=conf, run_id="manual__1")
-    )
+    refresh_features_catalog.function(dag_run=SimpleNamespace(conf=conf))
 
 
 @pytest.fixture(autouse=True)
@@ -38,12 +36,10 @@ def test_refresh_runs_after_table_is_configured():
     assert refresh.upstream_task_ids == {"configure_table"}
 
 
-def test_refresh_is_called_with_the_run_id(
-    features_api_url, requests_mock, slack_warning
-):
-    refresh = requests_mock.get(REFRESH_URL, json={"status": "ok"})
+def test_refresh_is_called(features_api_url, requests_mock, slack_warning):
+    refresh = requests_mock.get(REFRESH_URL, json={})
     run_refresh()
-    assert refresh.last_request.qs == {"run_id": ["manual__1"]}
+    assert refresh.called_once
     slack_warning.assert_not_called()
 
 

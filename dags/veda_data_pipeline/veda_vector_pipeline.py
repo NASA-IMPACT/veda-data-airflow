@@ -226,7 +226,7 @@ def refresh_features_catalog(**context):
             timeout=60,
         )
         response.raise_for_status()
-        logging.info(f"Features catalog refreshed: {response.text}")
+        logging.info("Features catalog refreshed")
     except requests.RequestException as e:
         logging.error(
             f"Features catalog refresh failed: {e}. The data change is already"

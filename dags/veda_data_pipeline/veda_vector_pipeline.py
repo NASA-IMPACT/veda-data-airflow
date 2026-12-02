@@ -89,8 +89,8 @@ been ingested**. Omit the key entirely to skip it.
 After `configure_table`, the DAG calls the Features API's `/refresh` so the API rebuilds
 its saved collection catalog and the new table appears. The step runs only when the
 Airflow Variable `FEATURES_API_URL` holds the API's base URL, and a run can opt out with
-`"refresh_catalog": false`. A failed refresh is retried, then logged; it never fails the
-run, because the data is already loaded.
+`"refresh_catalog": false`. A failed refresh is retried, then logged and a Slack warning
+is sent; the run still succeeds, because the data is already loaded.
 
 - [Supports linking to external content](https://github.com/NASA-IMPACT/veda-data-pipelines)
 """

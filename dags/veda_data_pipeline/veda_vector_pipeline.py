@@ -8,7 +8,7 @@ from airflow.sdk import DAG, Variable, task
 from airflow.sdk.definitions.param import Param
 from airflow.utils.trigger_rule import TriggerRule
 from requests.adapters import HTTPAdapter
-from slack_notifications import slack_fail_alert
+from slack_notifications import slack_fail_alert, slack_warning_alert
 from urllib3.util import Retry
 from veda_data_pipeline.groups.discover_group import (
     discover_from_s3_task,
@@ -203,11 +203,13 @@ def configure_table(dag_run=None):
 
 
 @task
-def refresh_features_catalog(dag_run=None):
+def refresh_features_catalog(**context):
     """Ask the Features API to rebuild its saved collection catalog.
 
     Never raises: the data is already loaded, so a failed refresh must not fail the run.
+    It sends a Slack warning instead.
     """
+    dag_run = context["dag_run"]
     features_api_url = Variable.get("FEATURES_API_URL", default=None)
     if not features_api_url or not dag_run.conf.get("refresh_catalog", True):
         logging.info("Skipping features catalog refresh")
@@ -226,7 +228,11 @@ def refresh_features_catalog(dag_run=None):
         response.raise_for_status()
         logging.info(f"Features catalog refreshed: {response.text}")
     except requests.RequestException as e:
-        logging.error(f"Features catalog refresh failed: {e}")
+        logging.error(
+            f"Features catalog refresh failed: {e}. The data change is already"
+            " applied; call the Features API /refresh to update its catalog."
+        )
+        slack_warning_alert(context)
 
 
 @task

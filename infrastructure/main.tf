@@ -37,6 +37,7 @@ locals {
       CLOUDFRONT_TO_INVALIDATE      = var.cloudfront_to_invalidate
       CLOUDFRONT_PATH_TO_INVALIDATE = var.cloudfront_path_to_invalidate
       AWS_REQUEST_PAYER             = var.aws_request_payer
+      FEATURES_API_URL              = var.features_api_url
     },
     var.snapshot_bucket_name != "" ? module.rds_backups[0].rds_backup_environment : {}
   )

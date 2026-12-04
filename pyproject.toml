@@ -15,7 +15,7 @@ dev = [
     "pre-commit==4.7.0"
 ]
 deploy = [
-    "boto3==1.37.0",
+    "boto3==1.44.12",
     "requests~=2.32.0"
 ]
 test = [
@@ -59,7 +59,7 @@ airflow-worker = [
     "rio_stac",
     "GeoAlchemy2",
     "geopandas==0.14.4",
-    "fiona==1.9.6",
+    "fiona==1.10.1",
     "h5netcdf",
     "rioxarray",
     "apache-airflow-providers-slack",

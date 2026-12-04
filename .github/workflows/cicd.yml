@@ -7,7 +7,8 @@ on:
   pull_request:
     branches:
       - dev
-    types: [ opened, reopened, edited, synchronize ]
+    # No `edited`: Dependabot rewrites PR bodies on every rebase, which re-ran CI for the same commit.
+    types: [ opened, reopened, synchronize ]
 
 jobs:
   pre-commit-check:
@@ -15,9 +16,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out Git repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         name: Setup uv
         with:
           enable-cache: true
@@ -33,9 +34,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out Git repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         name: Setup uv
         with:
           enable-cache: true
@@ -54,20 +55,29 @@ jobs:
     runs-on: ubuntu-latest
     needs: [test-dags]
     environment: development
-    concurrency: development
+    # Per-PR group: a new push cancels that PR's stale plan, but PRs no longer evict
+    # each other. A shared group keeps only one pending job, so concurrent PRs
+    # (e.g. a batch of Dependabot rebases) were cancelled.
+    concurrency:
+      group: plan-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    env:
+      # Plan never writes state, so it does not need the DynamoDB state lock. Without it,
+      # concurrent PR plans don't fail on the lock and can't block a real `apply`.
+      TF_CLI_ARGS_plan: "-lock=false"
     permissions:
       id-token: write # Required to request OIDC token for use with AWS
 
     steps:
       - name: Checkout
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           lfs: "true"
           submodules: "recursive"
           persist-credentials: false
 
       - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@e6de054238d6b7531b4efff3b6587d9aade6a06c #v6.2.3
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 #v6.3.1
         with:
           role-to-assume: ${{ vars.DEPLOYMENT_ROLE_ARN }}
           role-session-name: "veda-airflow-github-development-planner"

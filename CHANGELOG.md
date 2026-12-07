@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.25.0-dev](https://github.com/NASA-IMPACT/veda-data-airflow/compare/v0.24.0...v0.25.0-dev) (2026-12-07)
+
+
+### Features
+
+* refresh the catalog after a vector delete and wire FEATURES_API_URL ([a2a8250](https://github.com/NASA-IMPACT/veda-data-airflow/commit/a2a8250d693f10973679cd9f6ebf1f403660087c))
+* refresh the Features API catalog after a vector ingest ([4ee6b58](https://github.com/NASA-IMPACT/veda-data-airflow/commit/4ee6b583e0d0cf95421d4dbbf35eb3054d619e42))
+* refresh the Features API catalog after a vector ingest ([9f6081d](https://github.com/NASA-IMPACT/veda-data-airflow/commit/9f6081d8e8292d3cf3289520dc7c6e2732332765))
+* send a Slack warning when the catalog refresh fails ([6ba8f0a](https://github.com/NASA-IMPACT/veda-data-airflow/commit/6ba8f0a0fe2f367b06d4bca4aea271d594dfab4f))
+
+
+### Bug Fixes
+
+* do not log the catalog returned by /refresh ([a620719](https://github.com/NASA-IMPACT/veda-data-airflow/commit/a6207195788ba40f7e2015aad33d29a68fe402e0))
+
+
+### Maintenance & Internal Tasks
+
+* add CODEOWNERS for veda-data-services ([635ce61](https://github.com/NASA-IMPACT/veda-data-airflow/commit/635ce612a11d030a1050a7a37b2725d4353a8181))
+* address dependabot config review feedback ([1bb8092](https://github.com/NASA-IMPACT/veda-data-airflow/commit/1bb8092ad62fdd8a72f497728d20766a1fd04184))
+* **deps:** bump certifi from 2025.1.31 to 2026.10.18 ([9e26efd](https://github.com/NASA-IMPACT/veda-data-airflow/commit/9e26efd403f20ce3dd70b67094ed194ff1b6cf4c))
+* **deps:** bump fsspec from 2025.3.2 to 2026.9.0 ([5726a9f](https://github.com/NASA-IMPACT/veda-data-airflow/commit/5726a9f170694889ad0bdfd8047e17c62a9d4ec0))
+* **deps:** bump setuptools from 78.1.0 to 84.1.0 ([6870c98](https://github.com/NASA-IMPACT/veda-data-airflow/commit/6870c98a05d68cde9500952dea9b3bda2ffdef95))
+* **deps:** bump soupsieve from 2.6 to 4.0 ([1310c63](https://github.com/NASA-IMPACT/veda-data-airflow/commit/1310c63615289a9532ec48fbcca17558cde1c031))
+* **deps:** bump the dev-tooling group across 1 directory with 6 updates ([16e4b1c](https://github.com/NASA-IMPACT/veda-data-airflow/commit/16e4b1c35dafca02d1620c1c68cc4200db188922))
+* **deps:** bump urllib3 from 1.26.20 to 2.8.0 ([da6efd2](https://github.com/NASA-IMPACT/veda-data-airflow/commit/da6efd2b87c2816736bbb610a857d8646a5f6ae6))
+* **deps:** bump werkzeug from 2.2.3 to 3.1.9 ([1653bc8](https://github.com/NASA-IMPACT/veda-data-airflow/commit/1653bc848e20ecbffa6ee707920b64fde330df88))
+* group dependabot security updates and pin Airflow core ([1694e31](https://github.com/NASA-IMPACT/veda-data-airflow/commit/1694e31917dbd453e684cd04178425618593c56e))
+
 ## [0.24.0](https://github.com/NASA-IMPACT/veda-data-airflow/compare/v0.23.0-dev.2...v0.24.0) (2026-11-05)
 
 

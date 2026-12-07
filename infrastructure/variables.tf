@@ -229,6 +229,12 @@ variable "aws_request_payer" {
   default     = ""
 }
 
+variable "features_api_url" {
+  description = "Features API base URL; when set, vector DAGs call its /refresh after changing tables"
+  type        = string
+  default     = ""
+}
+
 variable "snapshot_bucket_name" {
   default = ""
 }

@@ -50,6 +50,7 @@ To add a new sensitive variable:
 - `SM2A_BASE_URL` - SM2A application URL
 - `CLOUDFRONT_TO_INVALIDATE` - CloudFront distribution ID for cache invalidation
 - `CLOUDFRONT_PATH_TO_INVALIDATE` - CloudFront path pattern for invalidation
+- `FEATURES_API_URL` - Features API base URL for the catalog refresh (optional; empty skips it)
 - `SNAPSHOT_BUCKET_NAME` - S3 bucket for RDS snapshots (conditional)
 - `GLUE_ROLE_ARN` - IAM role ARN for Glue crawlers (conditional)
 - `S3_EXPORT_ROLE_ARN` - IAM role ARN for RDS S3 export (conditional)

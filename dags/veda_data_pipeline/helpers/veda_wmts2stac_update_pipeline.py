@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 from dataclasses import dataclass
 
 import requests
@@ -47,8 +47,8 @@ def is_data_current(date: str = "") -> bool:
         return False
 
     year, month, day = map(int, date.split("-"))
-    latest_data_date = datetime.date(year, month, day)
-    today = datetime.date.today()
+    latest_data_date = dt.date(year, month, day)
+    today = dt.date.today()
     return latest_data_date >= today
 
 
@@ -77,7 +77,7 @@ def update_nrt_collection_task(previous_collection=None, latest_nrt_date=None):
 
     updated_collection = copy.deepcopy(previous_collection)
     year, month, day = map(int, latest_nrt_date.split("-"))
-    latest_nrt_data_date = datetime.date(year, month, day)
+    latest_nrt_data_date = dt.date(year, month, day)
     formatted_datetime = latest_nrt_data_date.strftime("%Y-%m-%dT00:00:00Z")
     updated_collection["extent"]["temporal"]["interval"][0][1] = formatted_datetime
     return updated_collection

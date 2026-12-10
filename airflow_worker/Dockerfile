@@ -1,4 +1,4 @@
-FROM --platform=linux/amd64 ghcr.io/osgeo/gdal:ubuntu-small-3.6.4
+FROM --platform=linux/amd64 ghcr.io/osgeo/gdal:ubuntu-small-3.13.3
 COPY --from=ghcr.io/astral-sh/uv:0.7.3 /uv /uvx /bin/
 
 ARG AIRFLOW_VERSION=3.2.2

@@ -273,7 +273,7 @@ def get_ingest_vector_dag(id: str, event: dict):
         end = EmptyOperator(
             task_id="end", trigger_rule=TriggerRule.ONE_SUCCESS, dag=dag
         )
-        discover = start >> validate_config() >> discover_from_s3_task(event=event)
+        discover = start >> discover_from_s3_task(event=event)
         get_files = get_files_task(payload=discover)
         (
             ingest_vector_task.expand(payload=get_files)

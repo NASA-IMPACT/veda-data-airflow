@@ -137,11 +137,12 @@ dag_args = {
 
 
 @task
-def validate_config(dag_run=None):
-    """Validate the config before ingest executes"""
+def validate_config(event: dict = None, dag_run=None):
+    event = event or {}
+    config = {**event, **(dag_run.conf or {})}
 
     def validate_collection_key():
-        collection = dag_run.conf.get("collection")
+        collection = config.get("collection")
         if not collection or not collection.strip():
             raise VedaAirflowException(
                 "validate_config", "`collection` is required and must not be empty"
@@ -273,7 +274,9 @@ def get_ingest_vector_dag(id: str, event: dict):
         end = EmptyOperator(
             task_id="end", trigger_rule=TriggerRule.ONE_SUCCESS, dag=dag
         )
-        discover = start >> discover_from_s3_task(event=event)
+        discover = (
+            start >> validate_config(event=event) >> discover_from_s3_task(event=event)
+        )
         get_files = get_files_task(payload=discover)
         (
             ingest_vector_task.expand(payload=get_files)

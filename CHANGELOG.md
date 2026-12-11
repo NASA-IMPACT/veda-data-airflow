@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.25.0-dev.1](https://github.com/NASA-IMPACT/veda-data-airflow/compare/v0.25.0-dev...v0.25.0-dev.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* update validate_config to have event param ([da03b23](https://github.com/NASA-IMPACT/veda-data-airflow/commit/da03b23fb36041bd619f322615d40b47da39fe8e))
+
+
+### Maintenance & Internal Tasks
+
+* **deps:** bump the pre-commit group across 1 directory with 3 updates ([#554](https://github.com/NASA-IMPACT/veda-data-airflow/issues/554)) ([e70fdfb](https://github.com/NASA-IMPACT/veda-data-airflow/commit/e70fdfb102c0865b012ec701518aa4630f40ed88))
+
 ## [0.25.0-dev](https://github.com/NASA-IMPACT/veda-data-airflow/compare/v0.24.0...v0.25.0-dev) (2026-12-07)
 
 

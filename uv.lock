@@ -3469,7 +3469,7 @@ wheels = [
 
 [[package]]
 name = "veda-data-airflow"
-version = "0.25.0-dev"
+version = "0.25.0-dev.1"
 source = { virtual = "." }
 default-groups = ["deploy", "dev", "test"]
 dependencies = [

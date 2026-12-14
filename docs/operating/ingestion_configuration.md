@@ -1,6 +1,6 @@
 # Ingestion Pipeline Overview
 
-This pipeline is designed to handle the ingestion of both vector and raster data. The ingestion can be performed using the `veda-discover` DAG. Below are examples of configurations for both vector and raster data. These configurations may change over time - for the most up-to-date information, please refer to the `template_dag_run_conf` provided alongside each DAG. Previously-used configurations may also be found in the [veda-data repository](https://github.com/NASA-IMPACT/veda-data).
+This pipeline is designed to handle the ingestion of both vector and raster data. The ingestion can be performed using the `veda-discover` DAG. Below are examples of configurations for both vector and raster data. These configurations may change over time - for the most up-to-date information, please refer to the `template_dag_run_conf` provided alongside each DAG. Previously-used configurations may also be found in the [veda-data repository](https://github.com/team-odsi/veda-data).
 
 ## Ingestion Configuration
 

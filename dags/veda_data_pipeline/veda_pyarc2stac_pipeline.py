@@ -160,7 +160,7 @@ def get_ingest_pyarc2stac_dag(id: str, event: dict):
             task_id="pyarc2stac",
             python_callable=read_url_pyarc2stac_callable,
             requirements=[
-                "git+https://github.com/NASA-IMPACT/pyarc2stac.git@main#egg=pyarc2stac"
+                "git+https://github.com/team-odsi/pyarc2stac.git@main#egg=pyarc2stac"
             ],
             system_site_packages=False,
             op_kwargs={"event": event, "template_conf": "{{ params }}"},

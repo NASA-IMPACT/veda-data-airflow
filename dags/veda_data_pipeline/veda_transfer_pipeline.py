@@ -23,7 +23,7 @@ This DAG transfers files that are to permanent locations for indexing with STAC.
     "dry_run": true
 }
 ```
-- [Supports linking to external content](https://github.com/NASA-IMPACT/veda-data-pipelines)
+- [Supports linking to external content](https://github.com/team-odsi/veda-data-pipelines)
 """
 
 dag_args = {

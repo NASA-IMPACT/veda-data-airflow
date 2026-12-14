@@ -97,7 +97,7 @@ This project uses Terraform modules to deploy Apache Airflow and related AWS res
   - Run unit tests
   - Define the environment where the deployment will happen
 - [deploy.yml](./.github/workflows/deploy.yml) file uses OpenOIDC to obtain AWS credentials and deploys Terraform modules to AWS. The necessary environment variables are retrieved from AWS Secret Manager using the following Python [script](./scripts/generate_env_file.py).
-- [gitflow.yml](./.github/workflows/gitflow.yml) provides a structured way to manage the development, testing, and deployment of terraform modules. For more info refer to [gitflow](https://github.com/NASA-IMPACT/csda-data-pipelines/blob/dev/GITFLOW.md)
+- [gitflow.yml](./.github/workflows/gitflow.yml) provides a structured way to manage the development, testing, and deployment of terraform modules. For more info refer to [gitflow](https://github.com/team-odsi/csda-data-pipelines/blob/dev/GITFLOW.md)
 
 ### Login to UI
 
@@ -160,4 +160,4 @@ enabling effective monitoring and control over DAG executions.
 - Edit access to specific DAGs like veda_discover.
 - Integrating GitHub Users with the Airflow DAG UI
 To grant users access to the Airflow UI, including the ability to manage DAGs and view the Swagger interface,
-GitHub users must be added to a GitHub [team](https://github.com/orgs/NASA-IMPACT/teams/veda-dag-launcher).
+GitHub users must be added to a GitHub [team](https://github.com/orgs/team-odsi/teams/veda-dag-launcher).

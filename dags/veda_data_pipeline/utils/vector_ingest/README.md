@@ -4,7 +4,7 @@
 
 The vector ingestion pipeline is designed to transform and store spatial vector datasets in an RDS (PostgreSQL) database. It accepts **CSV** or **GeoJSON** files and, based on the provided DAG configuration, ingests them into the database. Once the data is stored, the **Features API** will automatically include it in the list of collections if it is a spatial dataset.
 
-**Code Repository:** [veda-data-airflow](https://github.com/NASA-IMPACT/veda-data-airflow/tree/dev)
+**Code Repository:** [veda-data-airflow](https://github.com/team-odsi/veda-data-airflow/tree/dev)
 
 ---
 

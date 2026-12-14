@@ -57,7 +57,7 @@ This is a evolving document that outlines the governance structure, development 
 
 * The `dev` environment is used for development and continuous deployment.
 * The `sit` environment is used for integration testing, where changes might interfere with continuous changes being made to the dev environment.
-* Additional "production" environments are deployed using [veda-deploy](https://github.com/NASA-IMPACT/veda-deploy) and are not managed by this project.
+* Additional "production" environments are deployed using [veda-deploy](https://github.com/team-odsi/veda-deploy) and are not managed by this project.
 
 ### 5.2 Deployment Procedures
 
@@ -74,7 +74,7 @@ This is a evolving document that outlines the governance structure, development 
 
 ## 6 Architecture Decision Records
 
-* Architecture decisions are documented in the veda-architecture [repository](https://github.com/NASA-IMPACT/veda-architecture).
+* Architecture decisions are documented in the veda-architecture [repository](https://github.com/team-odsi/veda-architecture).
 
 ## 7. Change Log & Versioning
 

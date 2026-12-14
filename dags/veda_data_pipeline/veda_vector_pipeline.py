@@ -92,7 +92,7 @@ Airflow Variable `FEATURES_API_URL` holds the API's base URL, and a run can opt 
 `"refresh_catalog": false`. A failed refresh is retried, then logged and a Slack warning
 is sent; the run still succeeds, because the data is already loaded.
 
-- [Supports linking to external content](https://github.com/NASA-IMPACT/veda-data-pipelines)
+- [Supports linking to external content](https://github.com/team-odsi/veda-data-pipelines)
 """
 
 template_dag_run_conf = {

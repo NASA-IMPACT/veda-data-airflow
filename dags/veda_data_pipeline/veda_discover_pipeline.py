@@ -44,7 +44,7 @@ The DAG `veda_ingest` will run in parallel processing (2800 files per each DAG)
     }
 }
 ```
-- [Supports linking to external content](https://github.com/NASA-IMPACT/veda-data-pipelines)
+- [Supports linking to external content](https://github.com/team-odsi/veda-data-pipelines)
 """
 
 dag_args = {

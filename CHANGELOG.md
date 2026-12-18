@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.25.0-dev.2](https://github.com/team-odsi/veda-data-airflow/compare/v0.25.0-dev.1...v0.25.0-dev.2) (2026-12-18)
+
+
+### Maintenance & Internal Tasks
+
+* update GitHub org references from NASA-IMPACT to team-odsi ([82a008c](https://github.com/team-odsi/veda-data-airflow/commit/82a008c8afb4701077db72dfea225c84ae576fad))
+
 ## [0.25.0-dev.1](https://github.com/NASA-IMPACT/veda-data-airflow/compare/v0.25.0-dev...v0.25.0-dev.1) (2026-12-11)
 
 
